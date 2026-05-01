@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://dfbftqua57oq"]
+
+[ext_resource type="Script" uid="uid://cogyl76fcob13" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bv4p8atc63y5j" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://crq4kv557m78o" path="res://assets/player/player_idle_down.png" id="3_xuqvo"]
+[ext_resource type="Script" uid="uid://c0g2jomupo6jl" path="res://inventory.gd" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://7vj3xf1be1ro" path="res://assets/player/player_idle_side.png" id="4_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://cq032y1caffix" path="res://assets/player/player_idle_up.png" id="5_kq58d"]
+[ext_resource type="Script" uid="uid://bvkhnhjhvvmhm" path="res://hotbar_ui.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://bjrfqxc2av0lu" path="res://crafting_system.gd" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://bsu60ju5vsged" path="res://status_ui.gd" id="6_kek77"]
+[ext_resource type="Texture2D" uid="uid://dd231cawe17e0" path="res://assets/player/player_walk_down_1.png" id="6_seu75"]
+[ext_resource type="Script" uid="uid://b4mdt8l31njwj" path="res://day_night_ui.gd" id="6_ycdy4"]
+[ext_resource type="Script" uid="uid://coy05ve8ctm7t" path="res://crafting_ui.gd" id="7_074og"]
+[ext_resource type="Script" uid="uid://bt3neguwxnetv" path="res://building_system.gd" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://dwcip6dqixxp1" path="res://assets/player/player_walk_down_2.png" id="7_htxhm"]
+[ext_resource type="Script" uid="uid://b0k08dt3b1r8y" path="res://player_stats.gd" id="8_5vw27"]
+[ext_resource type="Texture2D" uid="uid://dnj8cncj81mw8" path="res://assets/player/player_walk_side_1.png" id="8_jq2sk"]
+[ext_resource type="Texture2D" uid="uid://b76nu6hhw101q" path="res://assets/player/player_walk_side_2.png" id="9_4k2k6"]
+[ext_resource type="Texture2D" uid="uid://cm18rgdsn5oi1" path="res://assets/player/player_walk_up_1.png" id="10_0rl1p"]
+[ext_resource type="Script" uid="uid://b4jfyp7wiktac" path="res://item_use_system.gd" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://byojm8rmrlvda" path="res://drop_system.gd" id="11_efxa6"]
+[ext_resource type="Texture2D" uid="uid://dt04myjxyaj6v" path="res://assets/player/player_walk_up_2.png" id="11_ok6jj"]
+[ext_resource type="Script" uid="uid://3asowf3lbc0a" path="res://world_generator.gd" id="12_dg77c"]
+[ext_resource type="Script" uid="uid://disko0w7o00y3" path="res://day_night_system.gd" id="12_ycdy4"]
+[ext_resource type="Script" uid="uid://cam4cwo3ypvqn" path="res://key_reward_system.gd" id="14_w48qg"]
+[ext_resource type="Script" uid="uid://ckiacb66e0vak" path="res://loot_chest.gd" id="15_vivmo"]
+[ext_resource type="Script" uid="uid://6dt82qekbxqb" path="res://interaction_ui.gd" id="17_kq58d"]
+[ext_resource type="Script" uid="uid://c2jl223qpsc24" path="res://combat_system.gd" id="17_yaehf"]
+[ext_resource type="Script" uid="uid://cbciw4nxlpvvy" path="res://enemy_spawner.gd" id="18_074og"]
+[ext_resource type="Script" uid="uid://7mloh6y5bs6r" path="res://minimap_ui.gd" id="18_seu75"]
+[ext_resource type="Script" uid="uid://bs2t03gkrg4hr" path="res://item_database.gd" id="19_cegan"]
+[ext_resource type="Script" uid="uid://cr2su7h23d6te" path="res://chest_ui.gd" id="19_jq2sk"]
+[ext_resource type="Script" uid="uid://cwcwmnx1dgqi2" path="res://ground_texture_system.gd" id="29_qsp4k"]
+[ext_resource type="Script" uid="uid://b31ybwjr7ctrf" path="res://base_system.gd" id="32_htxhm"]
+[ext_resource type="Script" uid="uid://cyg32vpab7upd" path="res://animal_spawner.gd" id="34_4k2k6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(25, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_facbu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xuqvo")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_qsp4k")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_kq58d")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_seu75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_htxhm")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_jq2sk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4k2k6")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_0rl1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ok6jj")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[node name="Main" type="Node2D" unique_id=993283177]
+script = ExtResource("1_0xm2m")
+
+[node name="ground" type="Polygon2D" parent="." unique_id=1165725921]
+z_index = -10
+color = Color(0.14901961, 0.44313726, 0.29411766, 0)
+polygon = PackedVector2Array(-2000, -2000, 2000, -2000, 2000, 2000, -2000, 2000)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1601885406]
+motion_mode = 1
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=217741091]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=716251658]
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="Player" unique_id=328276092]
+sprite_frames = SubResource("SpriteFrames_facbu")
+animation = &"walk_up"
+
+[node name="Inventory" type="Node" parent="." unique_id=1771195106]
+script = ExtResource("4_1bvp3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=49907646]
+
+[node name="HotbarUI" type="Control" parent="CanvasLayer" unique_id=296973758]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_lquwl")
+
+[node name="StatusUI" type="Control" parent="CanvasLayer" unique_id=1540257675]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_kek77")
+
+[node name="DayNightUI" type="Control" parent="CanvasLayer" unique_id=1469860348]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ycdy4")
+
+[node name="CraftingUI" type="Control" parent="CanvasLayer" unique_id=1483102146]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_074og")
+
+[node name="InteractionUI" type="Control" parent="CanvasLayer" unique_id=540791593]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("17_kq58d")
+
+[node name="MinimapUI" type="Control" parent="CanvasLayer" unique_id=980472335]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("18_seu75")
+
+[node name="ChestUI" type="Control" parent="CanvasLayer" unique_id=85295054]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("19_jq2sk")
+
+[node name="CraftingSystem" type="Node" parent="." unique_id=1372775859]
+script = ExtResource("6_7mycd")
+
+[node name="BuildingSystem" type="Node2D" parent="." unique_id=1328897615]
+script = ExtResource("7_272bh")
+
+[node name="PlayerStats" type="Node" parent="." unique_id=53991054]
+script = ExtResource("8_5vw27")
+
+[node name="ItemUseSystem" type="Node" parent="." unique_id=178621285]
+script = ExtResource("10_4c57u")
+
+[node name="DropSystem" type="Node2D" parent="." unique_id=757137482]
+script = ExtResource("11_efxa6")
+
+[node name="WorldGenerator" type="Node2D" parent="." unique_id=766608606]
+script = ExtResource("12_dg77c")
+
+[node name="DayNightSystem" type="Node" parent="." unique_id=744630179]
+script = ExtResource("12_ycdy4")
+
+[node name="WorldLight" type="CanvasModulate" parent="." unique_id=236601378]
+
+[node name="KeyRewardSystem" type="Node" parent="." unique_id=1483523752]
+script = ExtResource("14_w48qg")
+
+[node name="LootChest" type="Node2D" parent="." unique_id=851435581]
+position = Vector2(400, 0)
+script = ExtResource("15_vivmo")
+
+[node name="CombatSystem" type="Node2D" parent="." unique_id=2116615220]
+script = ExtResource("17_yaehf")
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=138243634]
+script = ExtResource("18_074og")
+
+[node name="ItemDatabase" type="Node" parent="." unique_id=280434653]
+script = ExtResource("19_cegan")
+
+[node name="GroundTextureSystem" type="Node2D" parent="." unique_id=1609768900]
+z_index = -19
+script = ExtResource("29_qsp4k")
+
+[node name="BaseSystem" type="Node" parent="." unique_id=1890546023]
+script = ExtResource("32_htxhm")
+
+[node name="AnimalSpawner" type="Node2D" parent="." unique_id=490716896]
+script = ExtResource("34_4k2k6")
